@@ -5,5 +5,6 @@ if errorlevel 1 goto failed
 java -cp build StudentGUI
 if not errorlevel 1 exit /b
 :failed
-echo JDK 17 veya daha yeni bir surum gereklidir.
+echo JDK 17 or later is required.
 pause
+

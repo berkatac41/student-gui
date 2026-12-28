@@ -10,7 +10,7 @@ abstract class Person {
     }
     void setEmail(String value) {
         if (!value.matches("[^@\\s]+@[^@\\s]+\\.[^@\\s]+"))
-            throw new IllegalArgumentException("Geçerli bir e-posta girin.");
+            throw new IllegalArgumentException("Enter a valid email address.");
         email = value;
     }
     String email() { return email; }
@@ -36,7 +36,7 @@ class Course {
     private final Map<String,Integer> counts = new HashMap<>();
     Course(String code, String title, int credits, int capacity) {
         if (credits < 1 || credits > 30 || capacity < 1)
-            throw new IllegalArgumentException("Kredi 1–30 arasında, kontenjan en az 1 olmalı.");
+            throw new IllegalArgumentException("Credits must be between 1 and 30. Capacity must be at least 1.");
         this.code = code;
         this.title = title;
         this.credits = credits;
@@ -80,13 +80,13 @@ class Student extends Person {
     private final List<Enrollment> records = new ArrayList<>();
     Student(String id, String first, String last, String email, int year, Department dept, Address address) {
         super(first, last, email);
-        if (year < 1 || year > 4) throw new IllegalArgumentException("Sınıf 1–4 arasında olmalı.");
+        if (year < 1 || year > 4) throw new IllegalArgumentException("Year must be between 1 and 4.");
         studentId = id;
         this.year = year;
         this.address = address;
         setDepartment(dept);
     }
-    String getRole() { return "Öğrenci"; }
+    String getRole() { return "Student"; }
     int year() { return year; }
     Department department() { return department; }
     void promote() { if (year < 4) year++; }
@@ -101,10 +101,10 @@ class Student extends Person {
     }
     Enrollment enroll(Course c, String term) {
         if (records.stream().anyMatch(e -> e.course == c && e.semester.equals(term)))
-            throw new IllegalStateException("Bu ders zaten kayıtlı.");
-        if (!c.hasSeat(term)) throw new IllegalStateException("Dersin kontenjanı dolu.");
+            throw new IllegalStateException("This student is already enrolled in this course.");
+        if (!c.hasSeat(term)) throw new IllegalStateException("This course is full.");
         if (creditsInSemester(term) + c.credits > MAX_CREDITS_PER_SEMESTER)
-            throw new IllegalStateException("Dönem başına en fazla 30 kredi alınabilir.");
+            throw new IllegalStateException("Students can take up to 30 credits per semester.");
         Enrollment e = new Enrollment(this, c, term);
         records.add(e);
         c.changeCount(term, 1);

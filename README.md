@@ -1,29 +1,34 @@
-# Öğrenci Bilgi Sistemi
+# Student Information System
 
-Java 17 ve Swing ile hazırlanmış öğrenci ve ders kayıt uygulaması. [Örnek UML diyagramındaki](https://github.com/alptugkarakas1/student-class-diagram) sınıf ilişkilerini temel alır.
+A Java 17 desktop application for course registration and grading. The Swing interface uses the relationships in the [reference UML diagram](https://github.com/alptugkarakas1/student-class-diagram).
 
-![Ders kayıt ekranı](preview.png)
+![Student registration screen](preview.png)
 
-## Çalıştırma
+## Run the application
 
-JDK 17 veya üzeri gerekir. Windows üzerinde Baslat.bat dosyasına çift tıklayın. Terminalden çalıştırmak için proje klasöründe şu komutları kullanın.
+Install JDK 17 or later. On Windows, double-click **Run.bat**. Alternatively, run these commands from the project directory.
 
 ~~~sh
 javac -encoding UTF-8 -d build src/Student.java src/StudentGUI.java Test.java
 java -cp build StudentGUI
 ~~~
 
-## Kullanım
+## Register a student for a course
 
-1. Öğrenciyi ve dönemi seçin. Yeni öğrenci için **+ Öğrenci** düğmesini kullanın.
-2. Listeden bir ders seçin veya **+ Ders** ile oluşturun. **Kaydet** seçili öğrenciyi derse kaydeder.
-3. Tabloda bir satıra tıklayıp not girin veya dersi bırakın.
+1. Select a student and semester. Use **+ Add Student** to create a student profile.
+2. Select a course or create one with **+ Add Course**, then click **Enroll**.
+3. Select a row in the table to **Set Grade** or **Drop Course**.
+4. Use **Advance Year** to move the student up one academic year.
 
-Aynı dönemde aynı ders iki kez alınamaz. Kontenjan her dönem ayrı tutulur. Dönem sınırı 30 kredidir. Genel ortalama tüm dönemlerde not verilen derslerin kredi ağırlıklı ortalamasıdır. FF ortalamaya sıfır puanla girer ve tamamlanan krediye eklenmez.
+The application keeps records in memory. Restarting restores the sample data.
 
-Örnek kayıtlar bellekte tutulur. Uygulama yeniden açıldığında değişiklikler sıfırlanır.
+## Academic rules
 
-## Sınıflar
+Each student can take up to 30 credits per semester. The application checks course capacity and prevents duplicate registrations within each semester.
+
+The cumulative GPA is the credit-weighted average of all graded courses. An FF contributes zero grade points and earns no credits. Pending grades do not affect GPA.
+
+## Class diagram
 
 ~~~mermaid
 classDiagram
@@ -36,9 +41,9 @@ classDiagram
     StudentGUI ..> Student
 ~~~
 
-## Test
+## Tests
 
-Derlemeden sonra aşağıdaki komutla kayıt, kontenjan, dönem, kredi ve ortalama kontrollerini çalıştırın. Başarılı sonuçta OK yazılır.
+After compiling with the command above, run the following command to check enrollment, capacity, semester selection, credits and GPA. A successful run prints OK.
 
 ~~~sh
 java -ea -cp build Test
