@@ -80,7 +80,13 @@ class Student extends Person {
     private final List<Enrollment> records = new ArrayList<>();
     Student(String id, String first, String last, String email, int year, Department dept, Address address) {
         super(first, last, email);
-        if (year < 1 || year > 4) throw new IllegalArgumentException("Year must be between 1 and 4.");
+        if (year < 1 || year > 6) throw new IllegalArgumentException("Year must be between 1 and 6.");
+        if (!id.matches("[0-9]{7}")) throw new IllegalArgumentException("Student ID must contain exactly 7 digits.");
+        for (String name : List.of(first,last))
+            if (!name.matches("[\\p{L}\\p{M}]+(?:[ '’-][\\p{L}\\p{M}]+)*"))
+                throw new IllegalArgumentException("Use letters in first and last names.");
+        if (!address.postalCode().matches("[0-9]+"))
+            throw new IllegalArgumentException("Postal code must contain only digits.");
         studentId = id;
         this.year = year;
         this.address = address;
@@ -89,7 +95,7 @@ class Student extends Person {
     String getRole() { return "Student"; }
     int year() { return year; }
     Department department() { return department; }
-    void promote() { if (year < 4) year++; }
+    void promote() { if (year < 6) year++; }
     void setDepartment(Department dept) {
         if (department != null) department.removeStudent(this);
         department = dept;
